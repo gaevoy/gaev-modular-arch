@@ -143,3 +143,10 @@ vite.config.ts.timestamp-*
 **/obj
 *.user
 **/.idea/
+
+# Java / Maven
+target/
+*.iml
+.classpath
+.project
+.settings/

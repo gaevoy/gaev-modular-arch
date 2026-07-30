@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.gaev.modulararch</groupId>
+        <artifactId>modular-arch-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>host</artifactId>
+    <name>host</name>
+    <description>Spring Boot host — the only module that knows every feature</description>
+
+    <dependencies>
+        <!-- Contracts: the types the host actually programs against -->
+        <dependency>
+            <groupId>com.gaev.modulararch</groupId>
+            <artifactId>user-contract</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.gaev.modulararch</groupId>
+            <artifactId>currency-contract</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.gaev.modulararch</groupId>
+            <artifactId>dashboard-contract</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Impls: referenced solely to @Import each feature's configuration class -->
+        <dependency>
+            <groupId>com.gaev.modulararch</groupId>
+            <artifactId>user-impl</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.gaev.modulararch</groupId>
+            <artifactId>currency-impl</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.gaev.modulararch</groupId>
+            <artifactId>dashboard-impl</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- The host owns the runtime: embedded Tomcat, JSON, Swagger UI -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
