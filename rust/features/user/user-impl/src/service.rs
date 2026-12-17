@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::sync::RwLock;
 
 use async_trait::async_trait;
@@ -6,9 +6,11 @@ use user_contract::{CreateUserRequest, User, UserService};
 use uuid::Uuid;
 
 /// In-memory store. `RwLock` because the service is shared across request-handling threads.
+///
+/// Ids are UUID v7 (time-ordered), so the `BTreeMap` lists users in creation order.
 #[derive(Default)]
 pub(crate) struct InMemoryUserService {
-    store: RwLock<HashMap<Uuid, User>>,
+    store: RwLock<BTreeMap<Uuid, User>>,
 }
 
 #[async_trait]
@@ -32,7 +34,7 @@ impl UserService for InMemoryUserService {
 
     async fn create_user(&self, request: CreateUserRequest) -> User {
         let user = User {
-            id: Uuid::new_v4(),
+            id: Uuid::now_v7(),
             name: request.name,
             email: request.email,
         };
@@ -85,6 +87,20 @@ mod tests {
         let b = svc.create_user(alice()).await;
         assert_ne!(a.id, b.id);
         assert_eq!(svc.list_users().await.len(), 2);
+    }
+
+    #[tokio::test]
+    async fn lists_users_in_creation_order() {
+        let svc = InMemoryUserService::default();
+        let mut created = Vec::new();
+        for i in 0..500 {
+            let request = CreateUserRequest {
+                name: format!("User {i}"),
+                email: format!("user{i}@example.com"),
+            };
+            created.push(svc.create_user(request).await);
+        }
+        assert_eq!(svc.list_users().await, created);
     }
 
     #[tokio::test]
