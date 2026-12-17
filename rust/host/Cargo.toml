@@ -1,0 +1,29 @@
+[package]
+name = "host"
+description = "Composition root: the only crate that depends on impl crates. Wires features together and serves HTTP."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Contracts — the types the host passes around.
+user-contract = { path = "../features/user/user-contract" }
+currency-contract = { path = "../features/currency/currency-contract" }
+dashboard-contract = { path = "../features/dashboard/dashboard-contract" }
+# Impls — used only to call `service()` / `router()` at startup.
+user-impl = { path = "../features/user/user-impl" }
+currency-impl = { path = "../features/currency/currency-impl" }
+dashboard-impl = { path = "../features/dashboard/dashboard-impl" }
+
+axum.workspace = true
+tokio.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+utoipa-swagger-ui.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true
