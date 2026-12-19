@@ -2,6 +2,8 @@
 
 A demonstration of the **[Dependency Inversion Principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle) applied at the crate level**. It uses the same architectural idea as the [React](../react/README.md) and [.NET](../dotnet/README.md) versions, expressed through a Cargo workspace, trait objects and [axum](https://github.com/tokio-rs/axum).
 
+[Architecture plan](docs/plans/Rust%20Modular%20Architecture%20Demo.md) · [Implementation issues](docs/ISSUES.md)
+
 > **This is a demo project.** The goal is to illustrate architectural principles with minimal noise. Third-party crates are kept to a small set of widely used ones (see [Dependencies](#dependencies)). There is no DI framework, no ORM, no `thiserror`/`anyhow`, no `tracing`, no `mockall`. Plain Rust (traits, `Arc`, crate privacy) plus Cargo is enough to demonstrate the pattern.
 
 ## Overview and Motivation
