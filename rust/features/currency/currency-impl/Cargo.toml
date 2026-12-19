@@ -1,0 +1,23 @@
+[package]
+name = "currency-impl"
+description = "Currency feature implementation: fixed-rate CurrencyService and HTTP endpoints."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Rule: an impl crate may depend on its own contract and on other features' contracts — never on another impl.
+[dependencies]
+currency-contract = { path = "../currency-contract" }
+
+axum.workspace = true
+serde.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true

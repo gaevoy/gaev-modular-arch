@@ -1,0 +1,27 @@
+[package]
+name = "dashboard-impl"
+description = "Dashboard feature implementation: cross-feature summary built on the User and Currency contracts."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Rule: an impl crate may depend on its own contract and on other features' contracts — never on another impl.
+# Adding `user-impl` or `currency-impl` here is exactly what this architecture forbids.
+[dependencies]
+dashboard-contract = { path = "../dashboard-contract" }
+user-contract = { path = "../../user/user-contract" }
+currency-contract = { path = "../../currency/currency-contract" }
+
+async-trait.workspace = true
+axum.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio.workspace = true
+tower.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

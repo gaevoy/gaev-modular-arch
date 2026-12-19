@@ -143,3 +143,6 @@ vite.config.ts.timestamp-*
 **/obj
 *.user
 **/.idea/
+
+# Rust
+**/target

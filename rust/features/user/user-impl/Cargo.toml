@@ -1,0 +1,24 @@
+[package]
+name = "user-impl"
+description = "User feature implementation: in-memory UserService and HTTP endpoints."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Rule: an impl crate may depend on its own contract and on other features' contracts — never on another impl.
+[dependencies]
+user-contract = { path = "../user-contract" }
+
+async-trait.workspace = true
+axum.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true

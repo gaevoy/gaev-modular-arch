@@ -1,16 +1,16 @@
 # Modular Architecture Demo
 
-The same architectural pattern — **[Dependency Inversion Principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle)** (feature isolation via contract/impl split and an IoC container) — implemented in two ecosystems side by side.
+The same architectural pattern — **[Dependency Inversion Principle](https://en.wikipedia.org/wiki/Dependency_inversion_principle)** (feature isolation via contract/impl split and an IoC container) — implemented in three ecosystems side by side.
 
-| | React | .NET |
-|---|---|---|
-| Language | TypeScript | C# 13 |
-| Runtime | Browser (Vite + ESM) | ASP.NET Core 10 |
-| IoC container | inversify | `Microsoft.Extensions.DependencyInjection` |
-| Module unit | npm workspace package | class library project |
-| Contract | `*-contract` package | `*.Contracts` project |
-| Implementation | `*-impl` package | `*.Impl` project |
-| Registration | `bootstrap.ts` → `registerBundle()` | `Program.cs` → `AddXxxFeature()` |
+| | React | .NET | Rust |
+|---|---|---|---|
+| Language | TypeScript | C# 13 | Rust 2024 edition |
+| Runtime | Browser (Vite + ESM) | ASP.NET Core 10 | axum + tokio |
+| IoC container | inversify | `Microsoft.Extensions.DependencyInjection` | none: hand-wired `Arc<dyn Trait>` |
+| Module unit | npm workspace package | class library project | Cargo workspace crate |
+| Contract | `*-contract` package | `*.Contracts` project | `*-contract` crate |
+| Implementation | `*-impl` package | `*.Impl` project | `*-impl` crate |
+| Registration | `bootstrap.ts` → `registerBundle()` | `Program.cs` → `AddXxxFeature()` | `host/src/lib.rs` → `xxx_impl::service()` |
 
 ---
 
@@ -45,7 +45,7 @@ user-impl       ← class UserService implements IUserService. Imports the contr
 Wire them together in one place — the host — using an IoC container:
 
 ```
-host (bootstrap / Program.cs)
+host (bootstrap / Program.cs / host crate)
   └── registers: IUserService → UserService
   └── registers: ICurrencyService → CurrencyService
   └── registers: IDashboardService → DashboardService
@@ -65,7 +65,7 @@ The dashboard module has no reference to `UserService` or `CurrencyService`. You
 
 ## Rules
 
-Enforced by the module system (package.json dependencies / .csproj project references) — not by convention or code review. Breaking them is a **build error**.
+Enforced by the module system (package.json dependencies / .csproj project references / Cargo.toml dependencies) — not by convention or code review. Breaking them is a **build error**.
 
 **Contract modules**
 - No dependencies on any other feature — not contracts, not impls
@@ -85,7 +85,7 @@ Enforced by the module system (package.json dependencies / .csproj project refer
 
 ## The Three Features
 
-Both implementations use the same three features:
+All three implementations use the same three features:
 
 - **User** — in-memory store, CRUD operations
 - **Currency** — hard-coded rate table, currency conversion
@@ -146,7 +146,9 @@ flowchart BT
 ```
 react/      React + Vite + inversify
 dotnet/     ASP.NET Core 10 + Minimal APIs
+rust/       Cargo workspace + axum
 ```
 
 - [react/README.md](react/README.md)
 - [dotnet/README.md](dotnet/README.md)
+- [rust/README.md](rust/README.md)

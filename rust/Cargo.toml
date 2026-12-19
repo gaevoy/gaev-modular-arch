@@ -1,0 +1,26 @@
+[workspace]
+resolver = "3"
+members = ["host", "features/*/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Third-party crates are pinned once here (like Directory.Packages.props / a root package.json).
+# Member crates opt in with `name.workspace = true`. Internal crates are NOT listed here on purpose:
+# every cross-crate edge is a visible `path = ...` line in the member's own Cargo.toml.
+[workspace.dependencies]
+async-trait = "0.1"
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower = { version = "0.5", features = ["util"] }
+utoipa = { version = "5", features = ["uuid"] }
+utoipa-axum = "0.2"
+utoipa-swagger-ui = { version = "9", features = ["axum", "vendored"] }
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
